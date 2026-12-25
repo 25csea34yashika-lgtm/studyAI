@@ -70,3 +70,6 @@ GitHub: [25csea34yashika-lgtm](https://github.com/25csea34yashika-lgtm)
 ---
 
 ⭐ If you like this project, consider giving it a star!
+## 📸 Application Screenshot
+
+![StudyAI Dashboard](dash.png)
