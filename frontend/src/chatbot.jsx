@@ -1,5 +1,7 @@
 
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './chat.css';
 
 function Chatbot() {
@@ -7,14 +9,14 @@ function Chatbot() {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  async function sendMessage() {
-    if (!message.trim() || loading) return;
-
+  const sendMessage = async () => {
     const userMessage = message.trim();
 
-    setMessages(prev => [
+    if (!userMessage || loading) return;
+
+    setMessages((prev) => [
       ...prev,
-      { sender: 'user', text: userMessage }
+      { text: userMessage, sender: 'user' }
     ]);
 
     setMessage('');
@@ -22,7 +24,7 @@ function Chatbot() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/chat',
+        'https://studyai-backend-9amq.onrender.com/api/chat',
         {
           method: 'POST',
           headers: {
@@ -37,32 +39,37 @@ function Chatbot() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Unable to get a reply.');
+        throw new Error(data.error || 'Unable to get response');
       }
 
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
-          sender: 'bot',
-          text: data.reply || 'No response received.'
+          text: data.reply,
+          sender: 'bot'
         }
       ]);
+
     } catch (error) {
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
-          sender: 'bot',
-          text: 'Sorry! Unable to connect. Please check your backend.'
+          text: 'Sorry! Something went wrong. Please try again.',
+          sender: 'bot'
         }
       ]);
+
+      console.error('Chat error:', error);
+
     } finally {
       setLoading(false);
     }
-  }
+  };
 
-  function clearChat() {
+  const clearChat = () => {
     setMessages([]);
-  }
+    setMessage('');
+  };
 
   return (
     <div className="chat-page">
@@ -70,7 +77,10 @@ function Chatbot() {
       <div className="chat-header">
         <h1>🤖 AI Study Assistant</h1>
         <p>Ask me anything about your studies!</p>
-        <button onClick={clearChat}>Clear Chat</button>
+
+        <button onClick={clearChat}>
+          Clear Chat
+        </button>
       </div>
 
       <div className="chat-box">
@@ -79,8 +89,8 @@ function Chatbot() {
           <div className="empty-chat">
             <h3>Welcome to StudyAI! 👋</h3>
             <p>
-              Ask questions about Java, programming,
-              mathematics or any subject.
+              Ask questions, learn concepts and
+              improve your knowledge.
             </p>
           </div>
         )}
@@ -90,11 +100,13 @@ function Chatbot() {
             key={index}
             className={`message ${msg.sender}`}
           >
-            <strong>
-              {msg.sender === 'user' ? 'You' : 'StudyAI'}
-            </strong>
-
-            <p>{msg.text}</p>
+            {msg.sender === 'bot' ? (
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {msg.text}
+              </ReactMarkdown>
+            ) : (
+              <p>{msg.text}</p>
+            )}
           </div>
         ))}
 
@@ -114,12 +126,17 @@ function Chatbot() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') sendMessage();
+            if (e.key === 'Enter') {
+              sendMessage();
+            }
           }}
         />
 
-        <button onClick={sendMessage} disabled={loading}>
-          {loading ? 'Sending...' : 'Send ➤'}
+        <button
+          onClick={sendMessage}
+          disabled={loading || !message.trim()}
+        >
+          {loading ? 'Sending...' : 'Send'}
         </button>
 
       </div>

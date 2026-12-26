@@ -1,5 +1,8 @@
 
 
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 import { useState } from 'react';
 import Chatbot from './chatbot';
 import './App.css';
@@ -44,7 +47,7 @@ function App() {
       formData.append('pdf', file);
 
       const response = await fetch(
-        'http://localhost:5000/api/summarize-pdf',
+        'https://studyai-backend-9amq.onrender.com/api/summarize-pdf',
         {
           method: 'POST',
           body: formData
@@ -81,7 +84,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/generate-quiz',
+        'https://studyai-backend-9amq.onrender.com/api/generate-quiz',
         {
           method: 'POST',
           headers: {
@@ -319,11 +322,48 @@ function App() {
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
             {summary && (
-              <div className="card">
-                <h2>Your Summary</h2>
-                <p>{summary}</p>
-              </div>
-            )}
+  <div
+    className="card"
+    style={{
+      width: '100%',
+      maxWidth: '900px',
+      boxSizing: 'border-box',
+      margin: '25px auto',
+      padding: '25px',
+      background: 'white',
+      borderRadius: '12px',
+      overflow: 'hidden'
+    }}
+  >
+    <h2
+      style={{
+        textAlign: 'center',
+        marginBottom: '20px',
+        color: '#333'
+      }}
+    >
+      📄 Your Summary
+    </h2>
+
+    <div
+      style={{
+        textAlign: 'left',
+        lineHeight: '1.8',
+        fontSize: '16px',
+        color: '#444',
+        whiteSpace: 'pre-wrap',
+        overflowWrap: 'anywhere',
+        wordBreak: 'normal',
+        width: '100%',
+        boxSizing: 'border-box'
+      }}
+    >
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+  {summary}
+</ReactMarkdown>
+    </div>
+  </div>
+)}
           </section>
         )}
 
