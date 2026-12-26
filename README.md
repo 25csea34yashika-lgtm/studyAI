@@ -70,17 +70,16 @@ GitHub: [25csea34yashika-lgtm](https://github.com/25csea34yashika-lgtm)
 ---
 
 ⭐ If you like this project, consider giving it a star!
-
 ## 📸 Application Screenshots
 
 ### Dashboard
-![Dashboard](dashboard.png)
+![Dashboard](<dash.png.jpeg>)
 
-### AI Assistant
-![AI Assistant](ai-assistant.png)
+### AI Study Assistant
+![AI Assistant](<ai study assistant.png.jpeg>)
 
 ### PDF Notes Summarizer
-![PDF Notes Summarizer](pdf-summarizer.png)
+![PDF Summarizer](pdf-summarizer.png)
 
 ### Quiz Generator
-![Quiz Generator](quiz-generator.png)
+![Quiz Generator](<ai quiz generator.png>)
